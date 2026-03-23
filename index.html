@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raj Mahadik — Senior Python & Cloud Architect</title>
+
+    <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+       CSS CUSTOM PROPERTIES — DESIGN TOKENS
+    ============================================================ */
+        :root {
+            --bg: #0a0c10;
+            --surface: #111318;
+            --surface2: #181c24;
+            --border: rgba(255, 255, 255, .07);
+            --accent: #00e5a0;
+            /* electric teal */
+            --accent2: #5b6af0;
+            /* indigo */
+            --accent3: #ff6b6b;
+            /* coral — used sparingly */
+            --text: #e8eaf0;
+            --muted: #7a8099;
+            --heading: #ffffff;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 14px;
+            --glow: 0 0 40px rgba(0, 229, 160, .18);
+        }
+
+        /* ============================================================
+       RESET & BASE
+    ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ============================================================
+       NOISE TEXTURE OVERLAY
+    ============================================================ */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+            opacity: .4;
+        }
+
+        /* ============================================================
+       NAVIGATION
+    ============================================================ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 5vw;
+            backdrop-filter: blur(16px);
+            background: rgba(10, 12, 16, .8);
+            border-bottom: 1px solid var(--border);
+            transition: background .3s;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--heading);
+            letter-spacing: -.02em;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            transition: color .2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Hamburger (mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform .3s, opacity .3s;
+        }
+
+        /* ============================================================
+       SECTION UTILITY
+    ============================================================ */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 5vw;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: .8rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--heading);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            max-width: 560px;
+            font-size: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* ============================================================
+       HERO SECTION
+    ============================================================ */
+        #hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding-top: 7rem;
+        }
+
+        /* Animated gradient mesh background */
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 70% 50%, rgba(91, 106, 240, .12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0, 229, 160, .08) 0%, transparent 60%);
+            z-index: -1;
+            animation: meshPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes meshPulse {
+            from {
+                opacity: .8;
+            }
+
+            to {
+                opacity: 1.2;
+            }
+        }
+
+        .hero-content {
+            max-width: 580px;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(0, 229, 160, .08);
+            border: 1px solid rgba(0, 229, 160, .25);
+            border-radius: 100px;
+            padding: .35rem .9rem;
+            font-size: .78rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1.8rem;
+            opacity: 0;
+            animation: fadeUp .6s .2s forwards;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: blink 1.4s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .2
+            }
+        }
+
+        .hero-name {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 5.5vw, 5rem);
+            font-weight: 800;
+            color: var(--heading);
+            line-height: 1.05;
+            letter-spacing: -.03em;
+            opacity: 0;
+            animation: fadeUp .7s .35s forwards;
+        }
+
+        .hero-name .line2 {
+            color: var(--accent);
+        }
+
+        .hero-role {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--muted);
+            margin: 1.2rem 0 2rem;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeUp .7s .5s forwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp .7s .65s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--accent);
+            color: #0a0c10;
+            padding: .75rem 1.8rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: .95rem;
+            transition: box-shadow .3s, transform .2s;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 32px rgba(0, 229, 160, .45);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            padding: .75rem 1.8rem;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: .95rem;
+            transition: border-color .2s, background .2s, transform .2s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent2);
+            background: rgba(91, 106, 240, .08);
+            transform: translateY(-2px);
+        }
+
+        /* Stats row */
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeUp .7s .8s forwards;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .stat-num span {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: .78rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+        }
+
+        /* Hero image side */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeUp .8s .4s forwards;
+        }
+
+        .profile-card {
+            position: relative;
+            width: 320px;
+            height: 380px;
+        }
+
+        /* Decorative rings */
+        .profile-card::before,
+        .profile-card::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 229, 160, .2);
+        }
+
+        .profile-card::before {
+            inset: -28px;
+            animation: rotateRing 12s linear infinite;
+        }
+
+        .profile-card::after {
+            inset: -54px;
+            border-color: rgba(91, 106, 240, .12);
+            animation: rotateRing 20s linear infinite reverse;
+        }
+
+        @keyframes rotateRing {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .profile-img-wrapper {
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 229, 160, .25);
+            background: var(--surface2);
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, .5), var(--glow);
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            background: linear-gradient(135deg, var(--surface2) 0%, #1a1f2e 100%);
+        }
+
+        .profile-placeholder svg {
+            opacity: .35;
+        }
+
+        .profile-placeholder p {
+            font-size: .78rem;
+            color: var(--muted);
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        /* Floating badge */
+        .badge-float {
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: .7rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .4);
+        }
+
+        .badge-float .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .badge-float span {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+        #about {
+            background: var(--surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-text p strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .about-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .about-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .about-card:hover {
+            border-color: rgba(0, 229, 160, .3);
+            transform: translateX(4px);
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            background: rgba(0, 229, 160, .08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-text h4 {
+            font-family: var(--font-display);
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: .2rem;
+        }
+
+        .card-text p {
+            font-size: .85rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* ============================================================
+       SKILLS SECTION
+    ============================================================ */
+        #skills {}
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        .skill-group:hover {
+            border-color: rgba(91, 106, 240, .35);
+            box-shadow: 0 4px 30px rgba(91, 106, 240, .1);
+        }
+
+        .skill-group-title {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-family: var(--font-display);
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin-bottom: 1.4rem;
+        }
+
+        .skill-group-title .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: .3rem .75rem;
+            font-size: .78rem;
+            color: var(--muted);
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 229, 160, .08);
+            color: var(--accent);
+            border-color: rgba(0, 229, 160, .25);
+        }
+
+        /* ============================================================
+       EXPERIENCE SECTION
+    ============================================================ */
+        #experience {
+            background: var(--surface);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .5s, transform .5s;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.5rem;
+            top: 6px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg);
+            box-shadow: 0 0 12px rgba(0, 229, 160, .5);
+        }
+
+        .timeline-item:nth-child(2) .timeline-dot {
+            background: var(--accent2);
+            box-shadow: 0 0 12px rgba(91, 106, 240, .5);
+        }
+
+        .timeline-item:nth-child(3) .timeline-dot {
+            background: #f6c90e;
+            box-shadow: 0 0 12px rgba(246, 201, 14, .4);
+        }
+
+        .timeline-item:nth-child(4) .timeline-dot {
+            background: var(--accent3);
+            box-shadow: 0 0 12px rgba(255, 107, 107, .4);
+        }
+
+        .timeline-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: .8rem;
+            margin-bottom: .8rem;
+        }
+
+        .timeline-role {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .timeline-company {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(91, 106, 240, .1);
+            border: 1px solid rgba(91, 106, 240, .2);
+            border-radius: 6px;
+            padding: .2rem .7rem;
+            font-size: .82rem;
+            font-weight: 500;
+            color: #9fa8f7;
+        }
+
+        .timeline-date {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: .5rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+
+        .timeline-date::before {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 1px;
+            background: var(--muted);
+        }
+
+        .timeline-summary {
+            background: var(--surface2);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: .9rem 1.2rem;
+            font-size: .9rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+            line-height: 1.65;
+        }
+
+        .timeline-item:nth-child(2) .timeline-summary {
+            border-color: var(--accent2);
+        }
+
+        .timeline-item:nth-child(3) .timeline-summary {
+            border-color: #f6c90e;
+        }
+
+        .timeline-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .highlight-chip {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: .25rem .65rem;
+            font-size: .75rem;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+       PROJECTS / KEY ACHIEVEMENTS
+    ============================================================ */
+        #projects {}
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: border-color .3s, transform .3s, box-shadow .3s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s;
+        }
+
+        .project-card:hover {
+            border-color: rgba(0, 229, 160, .25);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .project-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .project-card p {
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.65;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+        }
+
+        .project-tag {
+            font-size: .7rem;
+            font-weight: 500;
+            padding: .2rem .6rem;
+            border-radius: 5px;
+        }
+
+        /* ============================================================
+       PROJECT FILTER BAR
+    ============================================================ */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: .45rem 1.1rem;
+            font-family: var(--font-body);
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            transition: background .2s, border-color .2s, color .2s, box-shadow .2s;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(0, 229, 160, .4);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: rgba(0, 229, 160, .12);
+            border-color: rgba(0, 229, 160, .5);
+            color: var(--accent);
+            box-shadow: 0 0 16px rgba(0, 229, 160, .1);
+        }
+
+        .filter-count {
+            background: rgba(255, 255, 255, .06);
+            border-radius: 100px;
+            padding: .05rem .45rem;
+            font-size: .7rem;
+        }
+
+        .project-meta {
+            margin-bottom: .3rem;
+        }
+
+        .company-badge {
+            display: inline-block;
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: .2rem .65rem;
+            border-radius: 5px;
+        }
+
+        .centene-badge {
+            background: rgba(0, 229, 160, .1);
+            color: #00e5a0;
+        }
+
+        .pfizer-badge {
+            background: rgba(91, 106, 240, .1);
+            color: #9fa8f7;
+        }
+
+        .target-badge {
+            background: rgba(246, 201, 14, .1);
+            color: #f6c90e;
+        }
+
+        .usbank-badge {
+            background: rgba(255, 107, 107, .1);
+            color: #ff6b6b;
+        }
+
+        .walgreens-badge {
+            background: rgba(0, 201, 255, .1);
+            color: #00c9ff;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        /* Outcome badge */
+        .project-outcome {
+            background: rgba(0, 229, 160, .07);
+            border: 1px solid rgba(0, 229, 160, .2);
+            border-radius: 8px;
+            padding: .6rem .9rem;
+            font-size: .8rem;
+            color: var(--accent);
+            display: flex;
+            align-items: flex-start;
+            gap: .5rem;
+        }
+
+        .project-outcome::before {
+            content: '✦';
+            flex-shrink: 0;
+        }
+
+        /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+        #contact {
+            background: var(--surface);
+        }
+
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem 1.4rem;
+            transition: border-color .3s, transform .2s;
+        }
+
+        .contact-link:hover {
+            border-color: rgba(0, 229, 160, .3);
+            transform: translateX(4px);
+        }
+
+        .contact-link-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            background: rgba(0, 229, 160, .08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .contact-link-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-link-label {
+            font-size: .72rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+            margin-bottom: .1rem;
+        }
+
+        .contact-link-value {
+            font-size: .9rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Contact form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+        }
+
+        .form-group label {
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: .04em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: .85rem 1.1rem;
+            font-family: var(--font-body);
+            font-size: .95rem;
+            color: var(--text);
+            outline: none;
+            resize: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 229, 160, .12);
+        }
+
+        .form-group textarea {
+            height: 130px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: .85rem 2rem;
+            border-radius: 100px;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: box-shadow .3s, transform .2s;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 8px 30px rgba(91, 106, 240, .4);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================================
+       FOOTER
+    ============================================================ */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 2rem 5vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer p {
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        footer p span {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            font-size: .82rem;
+            color: var(--muted);
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* ============================================================
+       SCROLL PROGRESS BAR
+    ============================================================ */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 200;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            width: 0%;
+            transition: width .1s;
+        }
+
+        /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .6s, transform .6s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+        @media (max-width: 900px) {
+            #hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .profile-card {
+                width: 240px;
+                height: 290px;
+            }
+
+            .about-grid,
+            .contact-wrap {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                padding: 1.5rem 5vw;
+                gap: 1.2rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+       SCROLL PROGRESS
+  ============================================================ -->
+    <div id="progress-bar"></div>
+
+    <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+    <nav id="navbar">
+        <div class="nav-logo">Raj Mahadik</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+       HERO
+  ============================================================ -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Available for Senior Roles &amp; Consulting</div>
+            <h1 class="hero-name">
+                Raj Mahadik<br>
+                <span class="line2">Python &amp; Cloud</span><br>
+                Architect
+            </h1>
+            <p class="hero-role">
+                11+ years building scalable AI, data, and cloud-native systems at<br>
+                Centene · Pfizer · Target · US Bank · Walgreens
+            </p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Get in Touch
+                </a>
+                <a href="https://www.linkedin.com/in/raj-m92/" target="_blank" class="btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                    View Linkedin Profile
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num">11<span>+</span></div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">5<span>+</span></div>
+                    <div class="stat-label">Enterprise Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">29<span>+</span></div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="profile-card">
+                <div class="profile-img-wrapper">
+
+                    <img src="assets/images/profile.png" alt="Raj Mahadik"
+                        style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+                </div>
+                <div class="badge-float">
+                    <div class="dot"></div>
+                    <span>Open to opportunities</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title">Engineering Solutions at Scale</h2>
+                <p>
+                    I'm a <strong>Senior Python &amp; Cloud Architect</strong> with over a decade of experience
+                    designing and delivering
+                    enterprise-grade software across healthcare, retail, and financial services.
+                </p>
+                <p>
+                    My work spans the full stack — from <strong>AI/ML pipelines and real-time streaming systems</strong>
+                    to cloud-native microservices, secure REST &amp; GraphQL APIs, and modern frontend applications
+                    using React and Vue.js.
+                </p>
+                <p>
+                    I thrive at the intersection of engineering excellence and business impact — building platforms
+                    that are performant, scalable, and maintainable — while staying current with evolving
+                    technologies like <strong>LangChain, MLOps, gRPC,</strong> and <strong>edge AI.</strong>
+                </p>
+                <p>
+                    Certified in Cisco CCNA. B.Tech in Computer Science &amp; Engineering from
+                    Manipal Academy of Higher Education, Dubai (2010–2014).
+                </p>
+            </div>
+
+            <div class="about-cards reveal">
+                <div class="about-card">
+                    <div class="card-icon">☁️</div>
+                    <div class="card-text">
+                        <h4>Cloud &amp; DevOps</h4>
+                        <p>AWS, GCP, Azure — from Lambda to Fargate, EKS to BigQuery. Full CI/CD with Jenkins, GitLab
+                            CI, OpenShift.</p>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🤖</div>
+                    <div class="card-text">
+                        <h4>AI &amp; Machine Learning</h4>
+                        <p>TensorFlow, PyTorch, Scikit-learn, LangChain. End-to-end MLOps from training to production
+                            inference.</p>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🏗️</div>
+                    <div class="card-text">
+                        <h4>System Architecture</h4>
+                        <p>Microservices, event-driven systems, Kafka, Airflow. Designing for reliability, scalability,
+                            and security.</p>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">💡</div>
+                    <div class="card-text">
+                        <h4>Full Stack Development</h4>
+                        <p>Python (FastAPI, Django, Flask), Golang, React, Vue.js, Node.js — across HIPAA-compliant
+                            enterprise systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       SKILLS
+  ============================================================ -->
+    <section id="skills">
+        <div class="reveal">
+            <span class="section-label">Technical Skills</span>
+            <h2 class="section-title">Tech Stack</h2>
+            <p class="section-sub">A broad toolkit honed across a decade of enterprise engineering.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-group reveal">
+                <div class="skill-group-title">
+                    <span class="dot" style="background:#00e5a0"></span>
+                    Languages
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Golang</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Scala</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Bash</span>
+                    <span class="skill-tag">C / C++</span>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <div class="skill-group-title">
+                    <span class="dot" style="background:#5b6af0"></span>
+                    Frameworks &amp; Libraries
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">FastAPI</span>
+                    <span class="skill-tag">Django</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Vue.js</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Angular</span>
+                    <span class="skill-tag">GraphQL</span>
+                    <span class="skill-tag">gRPC</span>
+                    <span class="skill-tag">LangChain</span>
+                    <span class="skill-tag">SQLAlchemy</span>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <div class="skill-group-title">
+                    <span class="dot" style="background:#f6c90e"></span>
+                    AI / ML
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">Scikit-learn</span>
+                    <span class="skill-tag">PySpark</span>
+                    <span class="skill-tag">MLflow</span>
+                    <span class="skill-tag">Ray</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">OpenCV</span>
+                    <span class="skill-tag">Dask</span>
+                    <span class="skill-tag">Kafka Streams</span>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <div class="skill-group-title">
+                    <span class="dot" style="background:#ff6b6b"></span>
+                    Cloud &amp; Infrastructure
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">AWS (Lambda, EC2, S3, Fargate, ECS)</span>
+                    <span class="skill-tag">GCP (BigQuery, GKE, Pub/Sub)</span>
+                    <span class="skill-tag">Azure (Data Factory, Databricks)</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Kubernetes</span>
+                    <span class="skill-tag">OpenShift</span>
+                    <span class="skill-tag">Terraform</span>
+                    <span class="skill-tag">Ansible</span>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <div class="skill-group-title">
+                    <span class="dot" style="background:#00c9ff"></span>
+                    Data &amp; Messaging
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Apache Kafka</span>
+                    <span class="skill-tag">Apache Airflow</span>
+                    <span class="skill-tag">Snowflake</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">DynamoDB</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Redis</span>
+                    <span class="skill-tag">Cassandra</span>
+                    <span class="skill-tag">Elasticsearch</span>
+                    <span class="skill-tag">RabbitMQ</span>
+                </div>
+            </div>
+
+            <div class="skill-group reveal">
+                <div class="skill-group-title">
+                    <span class="dot" style="background:#e879f9"></span>
+                    DevOps &amp; Observability
+                </div>
+                <div class="skill-tags">
+                    <span class="skill-tag">Jenkins</span>
+                    <span class="skill-tag">GitLab CI</span>
+                    <span class="skill-tag">GitHub Actions</span>
+                    <span class="skill-tag">Prometheus</span>
+                    <span class="skill-tag">Grafana</span>
+                    <span class="skill-tag">ELK Stack</span>
+                    <span class="skill-tag">OpenTelemetry</span>
+                    <span class="skill-tag">Jira</span>
+                    <span class="skill-tag">CI/CD</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+       EXPERIENCE
+  ============================================================ -->
+    <section id="experience">
+        <div class="reveal">
+            <span class="section-label">Work History</span>
+            <h2 class="section-title">Experience</h2>
+            <p class="section-sub">11+ years across Fortune 500 healthcare, retail, and financial companies.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-role">Lead Python Developer</span>
+                    <span class="timeline-company">Centene Corporation</span>
+                </div>
+                <div class="timeline-date">March 2023 – Present · Remote (St. Louis, MO)</div>
+                <div class="timeline-summary">
+                    Led architecture of a Real-Time Healthcare Analytics &amp; Risk Prediction Platform — reducing data
+                    processing time from hours to minutes and enabling near real-time risk identification for care
+                    management teams.
+                </div>
+                <div class="timeline-highlights">
+                    <span class="highlight-chip">FastAPI</span>
+                    <span class="highlight-chip">Kafka</span>
+                    <span class="highlight-chip">Apache Airflow</span>
+                    <span class="highlight-chip">PySpark</span>
+                    <span class="highlight-chip">React</span>
+                    <span class="highlight-chip">AWS</span>
+                    <span class="highlight-chip">MLflow</span>
+                    <span class="highlight-chip">Golang</span>
+                    <span class="highlight-chip">HIPAA-compliant</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-role">Senior Python Developer</span>
+                    <span class="timeline-company">Pfizer</span>
+                </div>
+                <div class="timeline-date">September 2021 – March 2023 · Chicago, IL</div>
+                <div class="timeline-summary">
+                    Built an Enterprise Healthcare Data &amp; Analytics Platform on Microsoft Azure, enabling
+                    near-real-time analytics and ML-driven insights with improved data reliability and reduced
+                    operational overhead.
+                </div>
+                <div class="timeline-highlights">
+                    <span class="highlight-chip">Azure</span>
+                    <span class="highlight-chip">Databricks</span>
+                    <span class="highlight-chip">OpenShift</span>
+                    <span class="highlight-chip">Spark/Scala</span>
+                    <span class="highlight-chip">Keras</span>
+                    <span class="highlight-chip">Power BI</span>
+                    <span class="highlight-chip">Kubernetes</span>
+                    <span class="highlight-chip">ELK Stack</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-role">Senior Python Developer</span>
+                    <span class="timeline-company">Target</span>
+                </div>
+                <div class="timeline-date">October 2019 – September 2021 · Brooklyn Park, MN</div>
+                <div class="timeline-summary">
+                    Built a cloud-native retail analytics platform on AWS Serverless, applying ARIMA/LSTM time-series
+                    forecasting to improve demand prediction and automating large-scale ETL pipelines with AWS EMR and
+                    Glue.
+                </div>
+                <div class="timeline-highlights">
+                    <span class="highlight-chip">AWS Lambda</span>
+                    <span class="highlight-chip">Snowflake</span>
+                    <span class="highlight-chip">DynamoDB</span>
+                    <span class="highlight-chip">FastAPI</span>
+                    <span class="highlight-chip">Prophet/LSTM</span>
+                    <span class="highlight-chip">Terraform</span>
+                    <span class="highlight-chip">AWS EMR</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-role">Python Developer</span>
+                    <span class="timeline-company">US Bank</span>
+                </div>
+                <div class="timeline-date">December 2016 – October 2019 · Minneapolis, MN</div>
+                <div class="timeline-summary">
+                    Led full SDLC development of resilient RESTful APIs and microservices on GCP and AWS, with CI/CD
+                    automation, Kubernetes deployments, and Kafka-driven event pipelines in the financial services
+                    domain.
+                </div>
+                <div class="timeline-highlights">
+                    <span class="highlight-chip">GCP</span>
+                    <span class="highlight-chip">Django</span>
+                    <span class="highlight-chip">Flask</span>
+                    <span class="highlight-chip">Kafka</span>
+                    <span class="highlight-chip">Camunda</span>
+                    <span class="highlight-chip">Angular</span>
+                    <span class="highlight-chip">OpenShift</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-header">
+                    <span class="timeline-role">Software Engineer</span>
+                    </span>
+                    <span class="timeline-company">Walgreens</span>
+                </div>
+                <div class="timeline-date">March 2015 - December 2016</div>
+                <div class="timeline-summary">
+                    Developed web-based applications using Python, Django, C++, and React.Worked on UI development using
+                    HTML5, CSS3, and JavaScript to build user-friendly interfaces.Applied web scraping techniques using
+                    Python modules like BeautifulSoup and requests for data collection. </div>
+                <div class="timeline-highlights">
+                    <span class="highlight-chip">Python</span>
+                    <span class="highlight-chip">Django</span>
+                    <span class="highlight-chip">C++</span>
+                    <span class="highlight-chip">CSS</span>
+                    <span class="highlight-chip">HTML</span>
+                    <span class="highlight-chip">React</span>
+                    <span class="highlight-chip">JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+       PROJECTS — ALL FROM RESUME
+  ============================================================ -->
+    <section id="projects">
+        <div class="reveal">
+            <span class="section-label">All Projects</span>
+            <h2 class="section-title">Project Portfolio</h2>
+            <p class="section-sub">Every project from 11+ years across enterprise healthcare, pharma, retail, banking
+                &amp; more.</p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-bar reveal">
+            <button class="filter-btn active" data-filter="all">All <span class="filter-count"
+                    id="count-all"></span></button>
+            <button class="filter-btn" data-filter="centene">Centene <span class="filter-count">8</span></button>
+            <button class="filter-btn" data-filter="pfizer">Pfizer <span class="filter-count">7</span></button>
+            <button class="filter-btn" data-filter="target">Target <span class="filter-count">6</span></button>
+            <button class="filter-btn" data-filter="usbank">US Bank <span class="filter-count">5</span></button>
+            <button class="filter-btn" data-filter="walgreens">Walgreens <span class="filter-count">3</span></button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+
+            <!-- ═══════════════ CENTENE (2023–Present) ═══════════════ -->
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">⚕️</div>
+                <h3>Real-Time Healthcare Analytics &amp; Risk Prediction Platform</h3>
+                <p>Designed and implemented cloud-native microservices using Python (FastAPI, Django) on AWS with secure
+                    REST and GraphQL APIs. Built near real-time and batch data pipelines using Apache Airflow, PySpark,
+                    Kafka, and RabbitMQ, and deployed ML models for risk prediction and anomaly detection.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">FastAPI</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Kafka</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">PySpark</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Airflow</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">AWS</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">RabbitMQ</span>
+                </div>
+                <div class="project-outcome">Reduced data processing time from hours to minutes; enabled near real-time
+                    risk identification</div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">🔐</div>
+                <h3>Scalable RESTful API &amp; Microservices Migration</h3>
+                <p>Led implementation of a scalable RESTful API using FastAPI with JWT authentication. Migrated a
+                    monolithic application to microservices using Docker and integrated RabbitMQ for inter-service
+                    decoupling. Enforced coding standards via Flake8 and Black.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">FastAPI</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Docker</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">JWT</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Microservices</span>
+                </div>
+                <div class="project-outcome">Improved maintainability &amp; deployment velocity with clean microservices
+                    architecture</div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">🤖</div>
+                <h3>ML Inference &amp; MLOps Pipeline</h3>
+                <p>Built, trained, and productionized ML models using Scikit-learn, TensorFlow, and PyTorch for
+                    classification, regression, clustering, and anomaly detection. Deployed real-time inference services
+                    through Flask APIs and Kafka-driven event streams with MLflow governance and canary strategies.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">TensorFlow</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">PyTorch</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">MLflow</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Scikit-learn</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Kafka</span>
+                </div>
+                <div class="project-outcome">End-to-end MLOps with model versioning, drift detection &amp; automated
+                    retraining</div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">🧠</div>
+                <h3>LangChain AI &amp; Edge IoT Platform</h3>
+                <p>Built AI-powered applications using LangChain to orchestrate LLMs, vector stores, and custom
+                    reasoning chains exposed via async FastAPI and gRPC services. Designed edge computing solutions for
+                    IoT ecosystems enabling low-latency inference and secure device-to-cloud synchronization.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">LangChain</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">gRPC</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">FastAPI</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">IoT/Edge</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Ray</span>
+                </div>
+                <div class="project-outcome">Production-ready LLM applications with full AIOps lifecycle management
+                </div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">🔁</div>
+                <h3>Fault-Tolerant ETL Orchestration (Airflow)</h3>
+                <p>Architected, scheduled, and monitored ETL pipelines using Apache Airflow across Amazon S3, Snowflake,
+                    Redshift, BigQuery, and PostgreSQL, with built-in data quality checks, SLA monitoring, retries, and
+                    backfills.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Airflow</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Snowflake</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Redshift</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">BigQuery</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">S3</span>
+                </div>
+                <div class="project-outcome">Large-scale data orchestration with guaranteed SLA compliance &amp;
+                    observability</div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">🌐</div>
+                <h3>React + GraphQL Frontend Integration</h3>
+                <p>Led front-end architecture using React, Vue.js, TypeScript, HTML5, and CSS3, integrating seamlessly
+                    with Python REST and GraphQL APIs. Implemented OAuth2/OIDC secure auth flows, Redux Toolkit state
+                    management, and reusable component libraries.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">React</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Vue.js</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">TypeScript</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">GraphQL</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Redux</span>
+                </div>
+                <div class="project-outcome">Enterprise-grade, responsive UX tightly integrated with backend
+                    microservices</div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">📷</div>
+                <h3>Computer Vision Analytics Pipeline</h3>
+                <p>Developed computer vision pipelines using OpenCV and deep learning models for image and video
+                    analytics, including preprocessing, inference, and post-processing. Integrated with Sigma and Power
+                    BI for near real-time dashboards and exposed inference via RESTful APIs.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">OpenCV</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">PyTorch</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Power BI</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">FastAPI</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">Sigma</span>
+                </div>
+                <div class="project-outcome">Scalable real-time visual analytics enabling business intelligence
+                    reporting</div>
+            </div>
+
+            <div class="project-card reveal" data-company="centene">
+                <div class="project-meta"><span class="company-badge centene-badge">Centene · 2023–Present</span></div>
+                <div class="project-icon" style="background:rgba(0,229,160,.1);">🛡️</div>
+                <h3>HIPAA-Compliant Security &amp; Auth Framework</h3>
+                <p>Implemented JWT, OAuth2, and OpenID Connect across backend microservices and UI clients. Designed
+                    secure VPC networking with private subnets, NACLs, security groups, and DynamoDB Streams for
+                    real-time audit logging and cache invalidation.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">OAuth2 / OIDC</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">AWS VPC</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">DynamoDB</span>
+                    <span class="project-tag" style="background:rgba(0,229,160,.1);color:#00e5a0;">RBAC / ABAC</span>
+                </div>
+                <div class="project-outcome">Enterprise-grade HIPAA-compliant security posture across all distributed
+                    services</div>
+            </div>
+
+            <!-- ═══════════════ PFIZER (2021–2023) ═══════════════ -->
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">🧬</div>
+                <h3>Enterprise Healthcare Data &amp; Analytics Platform (Azure)</h3>
+                <p>Implemented a cloud-native platform on Microsoft Azure with secure hub-and-spoke VNets, private
+                    endpoints, NSGs, and service endpoints. Integrated Azure Active Directory and ForgeRock with
+                    ARM-based infrastructure-as-code for HIPAA-compliant healthcare workloads.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Azure</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">ForgeRock</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">ARM / IaC</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Azure AD</span>
+                </div>
+                <div class="project-outcome">Enabled near-real-time analytics &amp; ML-driven insights across Pfizer
+                    enterprise systems</div>
+            </div>
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">⚡</div>
+                <h3>Real-Time Streaming &amp; Batch Data Pipelines</h3>
+                <p>Built and orchestrated pipelines using Apache Airflow and Azure Data Factory with Apache Spark
+                    (Scala, Spark SQL) and Databricks for large-scale ingestion of structured and semi-structured
+                    healthcare data. Implemented streaming with Kafka, Kinesis, Firehose, RabbitMQ, and ActiveMQ.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Databricks</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Spark/Scala</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Kafka</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Kinesis</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">ADF</span>
+                </div>
+                <div class="project-outcome">Near-real-time data ingestion across hybrid on-prem and cloud environments
+                </div>
+            </div>
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">🧪</div>
+                <h3>Distributed ML Pipelines &amp; Ensemble Models</h3>
+                <p>Implemented distributed ML pipelines using Scikit-learn, TensorFlow, Keras, and PySpark with
+                    automated feature engineering, model training, hyperparameter tuning, and batch/real-time inference.
+                    Built ensemble models combining Random Forest, Gradient Boosting, and deep learning architectures.
+                </p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Keras</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Scikit-learn</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Random Forest</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">PySpark</span>
+                </div>
+                <div class="project-outcome">Improved predictive accuracy &amp; robustness across diverse healthcare
+                    datasets</div>
+            </div>
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">🔄</div>
+                <h3>Kubernetes / OpenShift Service Mesh &amp; CI/CD</h3>
+                <p>Enabled service-to-service communication using OpenShift Service Mesh (Istio) with mTLS, circuit
+                    breaking, retries, and canary/blue-green deployments. Automated CI/CD using TeamCity, Octopus
+                    Deploy, and GitLab CI for multi-environment releases.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">OpenShift</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Istio / mTLS</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">TeamCity</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">GitLab CI</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Kubernetes</span>
+                </div>
+                <div class="project-outcome">Zero-downtime deployments with traffic encryption &amp; fine-grained access
+                    policies</div>
+            </div>
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">📊</div>
+                <h3>Enterprise BI Dashboards (Power BI / SSRS)</h3>
+                <p>Developed enterprise-grade dashboards and analytical reports using Power BI, SSRS, and SSAS. Designed
+                    optimized semantic data models, DAX measures, and role-based access controls for near-real-time
+                    operational visibility and business insights.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Power BI</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">SSRS / SSAS</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">DAX</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">RBAC</span>
+                </div>
+                <div class="project-outcome">Near-real-time operational visibility &amp; actionable BI for Pfizer
+                    enterprise teams</div>
+            </div>
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">📦</div>
+                <h3>Azure Classic to ARM Migration</h3>
+                <p>Led migration of on-premises and Azure Classic workloads to modern Azure ARM-based subscriptions
+                    using Azure Site Recovery. Implemented replication strategies, cutover planning, rollback
+                    procedures, and validation testing to ensure minimal downtime and improved resiliency.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Azure Site
+                        Recovery</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">ARM Templates</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">DR Planning</span>
+                </div>
+                <div class="project-outcome">Minimal downtime migration with enhanced disaster recovery posture</div>
+            </div>
+
+            <div class="project-card reveal" data-company="pfizer">
+                <div class="project-meta"><span class="company-badge pfizer-badge">Pfizer · 2021–2023</span></div>
+                <div class="project-icon" style="background:rgba(91,106,240,.1);">🔍</div>
+                <h3>Centralized Observability Platform (ELK + Grafana)</h3>
+                <p>Implemented centralized logging, metrics, and distributed tracing using ELK stack (Elasticsearch,
+                    Logstash, Kibana), Grafana, and OpenTelemetry. Standardized correlation IDs and trace propagation
+                    across microservices for end-to-end observability.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">ELK Stack</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Grafana</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">OpenTelemetry</span>
+                    <span class="project-tag" style="background:rgba(91,106,240,.1);color:#9fa8f7;">Prometheus</span>
+                </div>
+                <div class="project-outcome">Faster root-cause analysis &amp; improved system reliability across all
+                    services</div>
+            </div>
+
+            <!-- ═══════════════ TARGET (2019–2021) ═══════════════ -->
+
+            <div class="project-card reveal" data-company="target">
+                <div class="project-meta"><span class="company-badge target-badge">Target · 2019–2021</span></div>
+                <div class="project-icon" style="background:rgba(246,201,14,.1);">🛒</div>
+                <h3>Cloud-Native Retail Analytics Platform (AWS Serverless)</h3>
+                <p>Implemented a serverless cloud-native architecture on AWS using Lambda, API Gateway, DynamoDB,
+                    Snowflake, Amazon EMR, and Cognito. Designed, developed, and deployed Python microservices using
+                    Flask and Django for secure RESTful and GraphQL APIs.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">AWS Lambda</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">API Gateway</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Cognito</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">DynamoDB</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Snowflake</span>
+                </div>
+                <div class="project-outcome">Scalable event-driven retail data platform with cost-efficient serverless
+                    execution</div>
+            </div>
+
+            <div class="project-card reveal" data-company="target">
+                <div class="project-meta"><span class="company-badge target-badge">Target · 2019–2021</span></div>
+                <div class="project-icon" style="background:rgba(246,201,14,.1);">📈</div>
+                <h3>Demand Forecasting &amp; Time-Series ML</h3>
+                <p>Applied time-series forecasting using ARIMA, Prophet, and LSTM-based deep learning models to improve
+                    demand forecasting accuracy, capture seasonality and trends, and enable early anomaly detection
+                    across historical and near-real-time datasets.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">ARIMA</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Prophet</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">LSTM</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">PySpark</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">AWS EMR</span>
+                </div>
+                <div class="project-outcome">Improved seasonal demand forecast accuracy &amp; early anomaly detection
+                    for retail ops</div>
+            </div>
+
+            <div class="project-card reveal" data-company="target">
+                <div class="project-meta"><span class="company-badge target-badge">Target · 2019–2021</span></div>
+                <div class="project-icon" style="background:rgba(246,201,14,.1);">🔧</div>
+                <h3>Large-Scale ETL Automation (AWS Glue + EMR)</h3>
+                <p>Built and automated ETL pipelines using AWS EMR, AWS Glue, PySpark, and Pandas. Processed high-volume
+                    structured and semi-structured retail datasets with optimized partitioning, schema evolution
+                    handling, data quality checks, and fault-tolerant execution.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">AWS Glue</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">PySpark</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Pandas</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Parquet</span>
+                </div>
+                <div class="project-outcome">Automated end-to-end ETL with fault tolerance &amp; schema evolution across
+                    retail data</div>
+            </div>
+
+            <div class="project-card reveal" data-company="target">
+                <div class="project-meta"><span class="company-badge target-badge">Target · 2019–2021</span></div>
+                <div class="project-icon" style="background:rgba(246,201,14,.1);">🚀</div>
+                <h3>FastAPI Async Microservices on Kubernetes</h3>
+                <p>Designed high-performance RESTful and async APIs using FastAPI with ASGI and uvicorn. Containerized
+                    services using Docker, Helm, and Kubernetes with blue-green and canary deployments, health probes,
+                    and autoscaling policies.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">FastAPI</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Kubernetes</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Helm</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Docker</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Prometheus</span>
+                </div>
+                <div class="project-outcome">Thousands of concurrent requests with low latency &amp; enterprise-grade
+                    reliability</div>
+            </div>
+
+            <div class="project-card reveal" data-company="target">
+                <div class="project-meta"><span class="company-badge target-badge">Target · 2019–2021</span></div>
+                <div class="project-icon" style="background:rgba(246,201,14,.1);">🗃️</div>
+                <h3>Data Migration &amp; Reconciliation Framework</h3>
+                <p>Developed and validated data migration frameworks comparing on-premises and cloud-based datasets
+                    using checksum validation, record-level comparisons, and automated exception reporting. Built
+                    high-performance C + Python utilities for Hive Metastore migrations.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">PostgreSQL</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Snowflake</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Python / C</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Hive</span>
+                </div>
+                <div class="project-outcome">Zero data-loss migration with automated accuracy &amp; completeness
+                    verification</div>
+            </div>
+
+            <div class="project-card reveal" data-company="target">
+                <div class="project-meta"><span class="company-badge target-badge">Target · 2019–2021</span></div>
+                <div class="project-icon" style="background:rgba(246,201,14,.1);">📦</div>
+                <h3>AWS Fargate Batch &amp; Scheduled Workloads</h3>
+                <p>Deployed asynchronous batch and scheduled workloads using AWS Fargate and Amazon EventBridge for
+                    event-driven ETL orchestration, data lifecycle management, and large-scale ML batch scoring with
+                    automatic scaling and retry handling.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">AWS Fargate</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">EventBridge</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Terraform</span>
+                    <span class="project-tag" style="background:rgba(246,201,14,.1);color:#f6c90e;">Jenkins</span>
+                </div>
+                <div class="project-outcome">Reliable large-scale batch scoring &amp; data lifecycle automation with
+                    fault tolerance</div>
+            </div>
+
+            <!-- ═══════════════ US BANK (2016–2019) ═══════════════ -->
+
+            <div class="project-card reveal" data-company="usbank">
+                <div class="project-meta"><span class="company-badge usbank-badge">US Bank · 2016–2019</span></div>
+                <div class="project-icon" style="background:rgba(255,107,107,.1);">🏦</div>
+                <h3>Resilient RESTful APIs on GCP (Flask &amp; Django)</h3>
+                <p>Designed and developed resilient RESTful APIs using Python (Flask, Django), Terraform, and AngularJS
+                    with Camunda, for seamless microservice communication in a distributed GCP environment. Configured
+                    OpenShift S2I for streamlined Python API deployments.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Django /
+                        Flask</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">GCP</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Camunda</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">OpenShift</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Terraform</span>
+                </div>
+                <div class="project-outcome">Scalable financial APIs with automated build &amp; deployment on OpenShift
+                    S2I</div>
+            </div>
+
+            <div class="project-card reveal" data-company="usbank">
+                <div class="project-meta"><span class="company-badge usbank-badge">US Bank · 2016–2019</span></div>
+                <div class="project-icon" style="background:rgba(255,107,107,.1);">🌊</div>
+                <h3>Kafka Event-Driven Microservices Architecture</h3>
+                <p>Built event-driven Kafka architecture for high-throughput financial data pipelines. Developed AWS
+                    Lambda functions in Python, Node.js, and Java with DynamoDB integration. Used MVC/MVT with Django,
+                    Ansible, CI/CD, PySpark, Snowflake, Kafka, and NLP for banking workflows.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Kafka</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">AWS Lambda</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">DynamoDB</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">NLP</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Snowflake</span>
+                </div>
+                <div class="project-outcome">High-throughput event-driven banking pipelines with NLP-enhanced data
+                    processing</div>
+            </div>
+
+            <div class="project-card reveal" data-company="usbank">
+                <div class="project-meta"><span class="company-badge usbank-badge">US Bank · 2016–2019</span></div>
+                <div class="project-icon" style="background:rgba(255,107,107,.1);">🖥️</div>
+                <h3>Remote Monitoring &amp; Management (RMM) Application</h3>
+                <p>Developed an RMM application with Python, Jenkins, MongoDB, ETL, Django, Microservices, and Flask
+                    (Gunicorn), facilitating seamless monitoring and management of remote servers at scale.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Django</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Flask /
+                        Gunicorn</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">MongoDB</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Jenkins</span>
+                </div>
+                <div class="project-outcome">Centralized remote server management enabling real-time diagnostics &amp;
+                    operations</div>
+            </div>
+
+            <div class="project-card reveal" data-company="usbank">
+                <div class="project-meta"><span class="company-badge usbank-badge">US Bank · 2016–2019</span></div>
+                <div class="project-icon" style="background:rgba(255,107,107,.1);">☁️</div>
+                <h3>AWS High-Availability &amp; Container Infrastructure</h3>
+                <p>Implemented and managed EC2 instances and ECS for deployment, scaling, monitoring, and management of
+                    containerized applications. Executed AWS high-availability strategies using Elastic Load Balancing.
+                    Developed and maintained DevOps provisioning tools on AWS and GCP.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">AWS EC2 /
+                        ECS</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">ELB</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">GCP VPC</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Docker</span>
+                </div>
+                <div class="project-outcome">Highly available containerized banking infrastructure with automated DevOps
+                    tooling</div>
+            </div>
+
+            <div class="project-card reveal" data-company="usbank">
+                <div class="project-meta"><span class="company-badge usbank-badge">US Bank · 2016–2019</span></div>
+                <div class="project-icon" style="background:rgba(255,107,107,.1);">🔒</div>
+                <h3>OpenShift RBAC &amp; Security Hardening</h3>
+                <p>Secured Python applications on OpenShift using Red Hat Pod Security Policies, RBAC, and automated
+                    vulnerability scanning with OpenShift Compliance Operator. Implemented version control for BPMN
+                    processes using Git for reliable process modification history.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">OpenShift</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">RBAC</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Pod Security</span>
+                    <span class="project-tag" style="background:rgba(255,107,107,.1);color:#ff6b6b;">Git / BPMN</span>
+                </div>
+                <div class="project-outcome">Hardened financial application security with automated compliance scanning
+                </div>
+            </div>
+
+            <!-- ═══════════════ WALGREENS (2015–2016) ═══════════════ -->
+
+            <div class="project-card reveal" data-company="walgreens">
+                <div class="project-meta"><span class="company-badge walgreens-badge">Walgreens · 2015–2016</span></div>
+                <div class="project-icon" style="background:rgba(0,201,255,.1);">💊</div>
+                <h3>Responsive Retail Website Rebuild</h3>
+                <p>Developed a responsive website with a completely new UI and functionality using HTML5, CSS3, GitLab,
+                    and JavaScript. Applied TDD for all service development, handled full web application lifecycle
+                    including maintenance, testing, debugging, and deployment.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">HTML5 / CSS3</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">JavaScript</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">GitLab</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">TDD</span>
+                </div>
+                <div class="project-outcome">Modern, responsive retail web experience with comprehensive TDD coverage
+                </div>
+            </div>
+
+            <div class="project-card reveal" data-company="walgreens">
+                <div class="project-meta"><span class="company-badge walgreens-badge">Walgreens · 2015–2016</span></div>
+                <div class="project-icon" style="background:rgba(0,201,255,.1);">📉</div>
+                <h3>MySQL Performance Tuning &amp; Reporting</h3>
+                <p>Performed data collection and capacity planning with MySQL performance tuning. Wrote stored
+                    procedures for normalization/denormalization, used Tableau for visual reporting, and implemented
+                    Selenium WebDriver and TestNG for automated UI testing.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">MySQL</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">Tableau</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">Selenium</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">TestNG</span>
+                </div>
+                <div class="project-outcome">Optimized DB performance &amp; automated UI testing pipeline for retail
+                    reporting</div>
+            </div>
+
+            <div class="project-card reveal" data-company="walgreens">
+                <div class="project-meta"><span class="company-badge walgreens-badge">Walgreens · 2015–2016</span></div>
+                <div class="project-icon" style="background:rgba(0,201,255,.1);">🕷️</div>
+                <h3>Python Web Crawling &amp; Data Extraction Tools</h3>
+                <p>Used Python Full Stack modules (requests, urllib, urllib2) for web crawling and scraping. Developed
+                    automation tools using Python, Shell scripting, and XML for workflow efficiency. Handled reading and
+                    writing data from CSV and Excel formats using Python.</p>
+                <div class="project-tags">
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">Python</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">BeautifulSoup</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">Shell
+                        Scripting</span>
+                    <span class="project-tag" style="background:rgba(0,201,255,.1);color:#00c9ff;">CSV / Excel</span>
+                </div>
+                <div class="project-outcome">Automated data collection &amp; workflow tooling reducing manual
+                    operational effort</div>
+            </div>
+
+        </div><!-- /projects-grid -->
+    </section>
+
+    <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+    <section id="contact">
+        <div class="contact-wrap">
+            <div class="contact-info reveal">
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Let's Build Something Great</h2>
+                <p>
+                    Open to senior engineering roles, technical leadership positions, and consulting engagements.
+                    Whether it's a complex data platform, AI system, or cloud architecture — let's talk.
+                </p>
+
+                <div class="contact-links">
+                    <a href="mailto:rajm020592@gmail.com" class="contact-link">
+                        <div class="contact-link-icon">✉️</div>
+                        <div class="contact-link-text">
+                            <span class="contact-link-label">Email</span>
+                            <span class="contact-link-value">rajm020592@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/raj-m92/" target="_blank" class="contact-link">
+                        <div class="contact-link-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#0a66c2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </div>
+                        <div class="contact-link-text">
+                            <span class="contact-link-label">LinkedIn</span>
+                            <span class="contact-link-value">linkedin.com/in/raj-m92</span>
+                        </div>
+                    </a>
+                    <a href="https://rajm020592-art.github.io/Portfolio/" target="_blank" class="contact-link">
+                        <div class="contact-link-icon">🌐</div>
+                        <div class="contact-link-text">
+                            <span class="contact-link-label">Portfolio</span>
+                            <span class="contact-link-value">rajm020592-art.github.io</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+    <footer>
+        <p>© 2025 Raj Mahadik — Built with <span>♥</span> &amp; modern web tech</p>
+        <div class="footer-links">
+            <a href="#hero">Top</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+    <script>
+        /* ---- Scroll Progress Bar ---- */
+        const progressBar = document.getElementById('progress-bar');
+        window.addEventListener('scroll', () => {
+            const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            progressBar.style.width = pct + '%';
+        });
+
+        /* ---- Intersection Observer: reveal on scroll ---- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    // Stagger timeline items
+                    if (e.target.classList.contains('timeline-item')) {
+                        const siblings = [...e.target.parentElement.children];
+                        siblings.forEach((el, i) => {
+                            if (el.classList.contains('timeline-item')) {
+                                setTimeout(() => el.classList.add('visible'), i * 150);
+                            }
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+        /* ---- Hamburger nav (mobile) ---- */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        /* ---- Active nav link highlight on scroll ---- */
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+            });
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+            });
+        });
+
+        /* ---- Animated counters in hero stats ---- */
+        function animateCounter(el, target, duration = 1200) {
+            let start = 0;
+            const step = (timestamp) => {
+                if (!start) start = timestamp;
+                const progress = Math.min((timestamp - start) / duration, 1);
+                el.textContent = Math.floor(progress * target);
+                if (progress < 1) requestAnimationFrame(step);
+                else el.textContent = target;
+            };
+            requestAnimationFrame(step);
+        }
+        const countersObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    document.querySelectorAll('.stat-num').forEach(el => {
+                        const raw = el.textContent.replace(/\D/g, '');
+                        const suffix = el.querySelector('span') ? el.querySelector('span').outerHTML : '';
+                        el.innerHTML = '0' + suffix;
+                        animateCounter({ set textContent(v) { el.innerHTML = v + suffix; } }, parseInt(raw));
+                    });
+                    countersObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        countersObserver.observe(document.querySelector('.hero-stats'));
+
+        /* ---- Contact form submit (demo) ---- */
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('formMsg');
+            btn.textContent = 'Sending…';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.style.display = 'none';
+                msg.style.display = 'block';
+                e.target.reset();
+            }, 1200);
+        }
+
+        /* ---- Project filter tabs ---- */
+        const allCards = document.querySelectorAll('.project-card');
+        // Set total count
+        document.getElementById('count-all').textContent = allCards.length;
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                allCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.company === filter) {
+                        card.classList.remove('hidden');
+                        // re-trigger reveal animation
+                        setTimeout(() => card.classList.add('visible'), 50);
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        /* ---- Subtle parallax on hero visual ---- */
+        window.addEventListener('mousemove', e => {
+            const card = document.querySelector('.profile-card');
+            if (!card) return;
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const dx = (e.clientX - cx) / cx;   // -1 … +1
+            const dy = (e.clientY - cy) / cy;   // -1 … +1
+            const rotateX = dy * -8;             // tilt up/down  ±8°
+            const rotateY = dx * 8;             // tilt left/right ±8°
+            const translateX = dx * 6;           // slight drift ±6px
+            const translateY = dy * 6;
+            card.style.transform =
+                `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate(${translateX}px, ${translateY}px)`;
+        });
+
+        /* Reset card transform when mouse leaves the window */
+        document.addEventListener('mouseleave', () => {
+            const card = document.querySelector('.profile-card');
+            if (card) {
+                card.style.transition = 'transform 0.6s ease';
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translate(0,0)';
+                setTimeout(() => { card.style.transition = ''; }, 650);
+            }
+        });
+
+        /* ---- Smooth easing on mouse move (throttled via rAF) ---- */
+        let rafId = null;
+        let targetTx = 0, targetTy = 0, targetRx = 0, targetRy = 0;
+        let currentTx = 0, currentTy = 0, currentRx = 0, currentRy = 0;
+
+        window.addEventListener('mousemove', e => {
+            const card = document.querySelector('.profile-card');
+            if (!card) return;
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const dx = (e.clientX - cx) / cx;
+            const dy = (e.clientY - cy) / cy;
+            targetRx = dy * -8;
+            targetRy = dx * 8;
+            targetTx = dx * 6;
+            targetTy = dy * 6;
+
+            if (!rafId) {
+                rafId = requestAnimationFrame(function lerpCard() {
+                    const ease = 0.08;
+                    currentRx += (targetRx - currentRx) * ease;
+                    currentRy += (targetRy - currentRy) * ease;
+                    currentTx += (targetTx - currentTx) * ease;
+                    currentTy += (targetTy - currentTy) * ease;
+                    card.style.transform =
+                        `perspective(800px) rotateX(${currentRx.toFixed(3)}deg) rotateY(${currentRy.toFixed(3)}deg) translate(${currentTx.toFixed(3)}px, ${currentTy.toFixed(3)}px)`;
+                    const stillMoving =
+                        Math.abs(targetRx - currentRx) > 0.01 ||
+                        Math.abs(targetRy - currentRy) > 0.01 ||
+                        Math.abs(targetTx - currentTx) > 0.01 ||
+                        Math.abs(targetTy - currentTy) > 0.01;
+                    rafId = stillMoving ? requestAnimationFrame(lerpCard) : null;
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
